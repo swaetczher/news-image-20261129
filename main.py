@@ -500,7 +500,8 @@ def main(argv=None):
     variant = args.variant or WINNER
     out = args.out or os.path.join(here, "out", variant, "entry.png")
     if args.variant is None and args.out is None:
-        out = os.path.join(here, "entry.png")
+        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or here
+        out = os.path.join(out_dir, "entry.png")
     render_variant(variant, out)
     return 0
 
